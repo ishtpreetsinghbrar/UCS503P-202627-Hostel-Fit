@@ -13,3 +13,10 @@ ml/.venv/
 ml/runs/
 ml/reference/
 .cache/
+
+# Preserve previous academic project work
+/Code/
+/Prototype/
+/docs/
+/journals/
+/project-proposal/

@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "build": "pnpm -r build",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint . --max-warnings 0 --ignore-pattern Code/ --ignore-pattern Prototype/ --ignore-pattern docs/ --ignore-pattern journals/ --ignore-pattern project-proposal/",
     "typecheck": "pnpm -r typecheck && tsc -p scripts/tsconfig.json",
     "test": "pnpm test:unit && pnpm test:db",
     "test:admin-browser": "pnpm --filter @hostelfit/db exec tsx --env-file-if-exists=../../.env scripts/test-database.ts admin-browser",
