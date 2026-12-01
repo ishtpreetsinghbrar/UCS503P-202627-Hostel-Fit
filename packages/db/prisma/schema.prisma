@@ -1,0 +1,485 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  DISABLED
+}
+
+enum FitnessGoalKind {
+  WEIGHT_LOSS
+  MUSCLE_GAIN
+  GENERAL_FITNESS
+}
+
+enum MenuStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum EstimatorSex {
+  MALE_COEFFICIENT
+  FEMALE_COEFFICIENT
+}
+
+enum ActivityLevel {
+  SEDENTARY_LIGHT
+  MODERATE
+  VIGOROUS
+}
+
+enum MealPeriod {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum PortionUnit {
+  SERVING
+  GRAM
+  MILLILITRE
+  PIECE
+}
+
+enum EnergyUnit {
+  KCAL
+}
+
+enum IdempotencyStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ResultType {
+  MEAL
+  WORKOUT
+  WEIGHT
+  MENU
+}
+
+enum AdminAction {
+  CREATE
+  UPDATE
+  PUBLISH
+  ARCHIVE
+  NUTRITION_REVISION
+}
+
+enum AdminTargetType {
+  HOSTEL
+  MESS
+  MENU
+  NUTRITION
+  FOOD
+}
+
+// Identity is not an authorization API. Public registration must explicitly select STUDENT.
+model User {
+  id              String                  @id @default(uuid()) @db.Uuid
+  email           String                  @db.VarChar(320)
+  normalizedEmail String                  @unique @db.VarChar(320)
+  passwordHash    String?                 @db.Text
+  role            UserRole                @default(STUDENT)
+  status          AccountStatus           @default(PENDING)
+  createdAt       DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime                @updatedAt @db.Timestamptz(3)
+  preferenceConsent PreferenceConsent?
+  profile         UserProfile?
+  sessions        AuthSession[]
+  goals           FitnessGoal[]
+  activations TargetActivation[]
+  targets         CalorieTargetEstimate[]
+  meals           MealRecord[]
+  workouts        WorkoutRecord[]
+  weights         WeightEntry[]
+  idempotency     IdempotencyRecord[]
+  auditEvents     AdminAuditEvent[]
+}
+
+// Credential hashes are SHA-256 hex digests of high-entropy opaque browser credentials.
+model AuthSession {
+  id                String       @id @default(uuid()) @db.Uuid
+  userId            String       @db.Uuid
+  familyId          String       @default(uuid()) @db.Uuid
+  credentialHash    String       @unique @db.Char(64)
+  previousSessionId String?      @db.Uuid
+  expiresAt         DateTime     @db.Timestamptz(3)
+  revokedAt         DateTime?    @db.Timestamptz(3)
+  createdAt         DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime     @updatedAt @db.Timestamptz(3)
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  previous          AuthSession? @relation("SessionRotation", fields: [previousSessionId, userId, familyId], references: [id, userId, familyId], onDelete: NoAction, onUpdate: NoAction)
+  successor         AuthSession? @relation("SessionRotation")
+
+  @@unique([id, userId, familyId])
+  @@unique([previousSessionId, userId, familyId])
+  @@index([userId, familyId])
+  @@index([expiresAt])
+}
+
+// Birth year is optional; exact birth dates and medical attributes are not collected.
+model UserProfile {
+  userId        String         @id @db.Uuid
+  displayName   String?        @db.VarChar(80)
+  birthYear     Int?
+  heightCm      Decimal?       @db.Decimal(6, 2)
+  weightKg      Decimal?       @db.Decimal(7, 3)
+  estimatorSex  EstimatorSex?
+  activityLevel ActivityLevel?
+  timezone      String         @default("UTC") @db.VarChar(100)
+  currentMessId String?        @db.Uuid
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentMess   Mess?          @relation(fields: [currentMessId], references: [id], onDelete: SetNull)
+
+  @@index([currentMessId])
+}
+
+model FitnessGoal {
+  id          String                  @id @default(uuid()) @db.Uuid
+  userId      String                  @db.Uuid
+  kind        FitnessGoalKind
+  effectiveAt DateTime                @db.Timestamptz(3)
+  endedAt     DateTime?               @db.Timestamptz(3)
+  createdAt   DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime                @updatedAt @db.Timestamptz(3)
+  user        User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targets     CalorieTargetEstimate[]
+
+  @@unique([id, userId])
+  @@unique([userId, effectiveAt])
+}
+
+model CalorieTargetEstimate {
+  id                 String         @id @default(uuid()) @db.Uuid
+  userId             String         @db.Uuid
+  goalId             String         @db.Uuid
+  targetKcal         Decimal        @db.Decimal(10, 2)
+  unit               EnergyUnit     @default(KCAL)
+  estimatorName      String         @db.VarChar(100)
+  estimatorVersion   String         @db.VarChar(40)
+  assumptionsVersion String         @db.VarChar(40)
+  // Nullable for legacy history; Phase 4 fingerprinted estimates require complete snapshots.
+  ageYears           Int?
+  heightCm           Decimal?       @db.Decimal(6, 2)
+  weightKg           Decimal?       @db.Decimal(7, 3)
+  estimatorSex       EstimatorSex?
+  activityLevel      ActivityLevel?
+  maintenanceKcal    Decimal?       @db.Decimal(10, 2)
+  goalAdjustmentKcal Decimal?       @db.Decimal(10, 2)
+  // SHA-256 of canonical server inputs. Nullable only for pre-estimator history.
+  inputFingerprint   String?        @db.Char(64)
+  calculatedAt       DateTime       @db.Timestamptz(3)
+  localDate          DateTime       @db.Date
+  timezone           String         @db.VarChar(100)
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal               FitnessGoal    @relation(fields: [goalId, userId], references: [id, userId], onDelete: NoAction)
+
+  activations TargetActivation[]
+  @@unique([id,userId])
+  @@unique([userId, inputFingerprint])
+  @@index([userId, calculatedAt])
+}
+
+model Hostel {
+  active    Boolean  @default(true)
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique @db.VarChar(80)
+  name      String   @db.VarChar(160)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  messes    Mess[]
+}
+
+model Mess {
+  active    Boolean       @default(true)
+  id        String        @id @default(uuid()) @db.Uuid
+  hostelId  String        @db.Uuid
+  code      String        @db.VarChar(80)
+  name      String        @db.VarChar(160)
+  timezone  String        @db.VarChar(100)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+  hostel    Hostel        @relation(fields: [hostelId], references: [id], onDelete: Restrict)
+  menus     MenuVersion[]
+  students  UserProfile[]
+
+  @@unique([hostelId, code])
+}
+
+model FoodItem {
+  active    Boolean                 @default(true)
+  id        String                  @id @default(uuid()) @db.Uuid
+  code      String                  @unique @db.VarChar(80)
+  name      String                  @db.VarChar(160)
+  createdAt DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime                @updatedAt @db.Timestamptz(3)
+  revisions FoodNutritionRevision[]
+}
+
+// Immutable revisions retain provenance and portion semantics, even when calories are unavailable.
+model FoodNutritionRevision {
+  id                 String           @id @default(uuid()) @db.Uuid
+  foodItemId         String           @db.Uuid
+  revision           Int
+  name               String           @db.VarChar(160)
+  caloriesKcal       Decimal?         @db.Decimal(10, 2)
+  portionDescription String           @db.VarChar(240)
+  portionQuantity    Decimal          @db.Decimal(10, 3)
+  portionUnit        PortionUnit
+  estimated          Boolean          @default(true)
+  source             String           @db.VarChar(240)
+  sourceUpdatedAt    DateTime?        @db.Timestamptz(3)
+  notes              String?          @db.VarChar(500)
+  createdAt          DateTime         @default(now()) @db.Timestamptz(3)
+  foodItem           FoodItem         @relation(fields: [foodItemId], references: [id], onDelete: Restrict)
+  menuItems          MenuItem[]
+  mealItems          MealRecordItem[]
+
+  @@unique([foodItemId, revision])
+}
+
+model MenuVersion {
+  id          String     @id @default(uuid()) @db.Uuid
+  messId      String     @db.Uuid
+  version     Int
+  title       String     @db.VarChar(160)
+  startsOn    DateTime   @db.Date
+  endsOn      DateTime   @db.Date
+  status      MenuStatus @default(DRAFT)
+  publishedAt DateTime?  @db.Timestamptz(3)
+  archivedAt  DateTime?  @db.Timestamptz(3)
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(3)
+  mess        Mess       @relation(fields: [messId], references: [id], onDelete: Restrict)
+  days        MenuDay[]
+
+  @@unique([messId, version])
+  @@index([messId, status, startsOn])
+}
+
+model MenuDay {
+  id        String      @id @default(uuid()) @db.Uuid
+  menuId    String      @db.Uuid
+  date      DateTime    @db.Date
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+  menu      MenuVersion @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  items     MenuItem[]
+
+  @@unique([menuId, date])
+}
+
+model MenuItem {
+  id                  String                @id @default(uuid()) @db.Uuid
+  menuDayId           String                @db.Uuid
+  mealPeriod          MealPeriod
+  nutritionRevisionId String                @db.Uuid
+  position            Int
+  createdAt           DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime              @updatedAt @db.Timestamptz(3)
+  day                 MenuDay               @relation(fields: [menuDayId], references: [id], onDelete: Cascade)
+  nutrition           FoodNutritionRevision @relation(fields: [nutritionRevisionId], references: [id], onDelete: Restrict)
+  preferences         FoodPreference[]
+  mealItems           MealRecordItem[]
+
+  @@unique([id, nutritionRevisionId])
+  @@unique([menuDayId, mealPeriod, position])
+  @@unique([menuDayId, mealPeriod, nutritionRevisionId])
+  @@index([nutritionRevisionId])
+}
+
+model MealRecord {
+  id         String           @id @default(uuid()) @db.Uuid
+  userId     String           @db.Uuid
+  mealPeriod MealPeriod
+  occurredAt DateTime         @db.Timestamptz(3)
+  localDate  DateTime         @db.Date
+  timezone   String           @db.VarChar(100)
+  createdAt  DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime         @updatedAt @db.Timestamptz(3)
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items      MealRecordItem[]
+
+  @@unique([id, userId])
+  @@index([userId, localDate])
+  @@index([userId, occurredAt])
+}
+
+// Snapshot values are written by future trusted application services, never HTTP totals.
+model MealRecordItem {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  mealRecordId               String                 @db.Uuid
+  userId                     String                 @db.Uuid
+  menuItemId                 String?                @db.Uuid
+  nutritionRevisionId        String?                @db.Uuid
+  itemNameSnapshot           String                 @db.VarChar(160)
+  portionDescriptionSnapshot String                 @db.VarChar(240)
+  portionUnitSnapshot        PortionUnit
+  portionQuantitySnapshot    Decimal                @db.Decimal(10, 3)
+  quantity                   Decimal                @db.Decimal(10, 3)
+  caloriesPerPortionSnapshot Decimal?               @db.Decimal(10, 2)
+  caloriesKcalSnapshot       Decimal?               @db.Decimal(10, 2)
+  estimatedSnapshot          Boolean
+  sourceSnapshot             String                 @db.VarChar(240)
+  createdAt                  DateTime               @default(now()) @db.Timestamptz(3)
+  meal                       MealRecord             @relation(fields: [mealRecordId, userId], references: [id, userId], onDelete: Cascade)
+  menuItem                   MenuItem?              @relation(fields: [menuItemId, nutritionRevisionId], references: [id, nutritionRevisionId], onDelete: Restrict)
+  nutrition                  FoodNutritionRevision? @relation(fields: [nutritionRevisionId], references: [id], onDelete: Restrict)
+
+  @@index([mealRecordId, userId])
+  @@index([menuItemId, nutritionRevisionId])
+  @@index([nutritionRevisionId])
+}
+
+model ActivityDefinition {
+  active     Boolean         @default(false)
+  met        Decimal?        @db.Decimal(5, 2)
+  source     String?         @db.VarChar(240)
+  sourceCode String?         @db.VarChar(40)
+  id         String          @id @default(uuid()) @db.Uuid
+  code       String          @unique @db.VarChar(80)
+  name       String          @db.VarChar(160)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
+  workouts   WorkoutRecord[]
+}
+
+model WorkoutRecord {
+  // Nullable only for legacy snapshots; v1 estimates require complete provenance.
+  metSnapshot             Decimal?           @db.Decimal(5, 2)
+  activityCodeSnapshot    String?            @db.VarChar(80)
+  sourceSnapshot          String?            @db.VarChar(240)
+  sourceCodeSnapshot      String?            @db.VarChar(40)
+  id                      String             @id @default(uuid()) @db.Uuid
+  userId                  String             @db.Uuid
+  activityDefinitionId    String             @db.Uuid
+  activityNameSnapshot    String             @db.VarChar(160)
+  durationMinutes         Decimal            @db.Decimal(10, 2)
+  expenditureKcalSnapshot Decimal?           @db.Decimal(10, 2)
+  estimatorName           String?            @db.VarChar(100)
+  estimatorVersion        String?            @db.VarChar(40)
+  assumptionsVersion      String?            @db.VarChar(40)
+  weightKgSnapshot        Decimal?           @db.Decimal(7, 3)
+  occurredAt              DateTime           @db.Timestamptz(3)
+  localDate               DateTime           @db.Date
+  timezone                String             @db.VarChar(100)
+  createdAt               DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt               DateTime           @updatedAt @db.Timestamptz(3)
+  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity                ActivityDefinition @relation(fields: [activityDefinitionId], references: [id], onDelete: Restrict)
+
+  @@index([userId, localDate])
+  @@index([userId, occurredAt])
+  @@index([activityDefinitionId])
+}
+
+model WeightEntry {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  weightKg   Decimal  @db.Decimal(7, 3)
+  measuredAt DateTime @db.Timestamptz(3)
+  localDate  DateTime @db.Date
+  timezone   String   @db.VarChar(100)
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, measuredAt])
+  @@index([userId, localDate])
+}
+
+model IdempotencyRecord {
+  id                 String            @id @default(uuid()) @db.Uuid
+  actorId            String            @db.Uuid
+  operation          String            @db.VarChar(80)
+  key                String            @db.VarChar(128)
+  requestFingerprint String            @db.Char(64)
+  status             IdempotencyStatus @default(IN_PROGRESS)
+  resultType         ResultType?
+  resultId           String?           @db.Uuid
+  expiresAt          DateTime          @db.Timestamptz(3)
+  createdAt          DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime          @updatedAt @db.Timestamptz(3)
+  actor              User              @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@unique([actorId, operation, key])
+  @@index([expiresAt])
+}
+
+// Typed, minimal audit metadata avoids storing arbitrary sensitive request payloads.
+model AdminAuditEvent {
+  id         String          @id @default(uuid()) @db.Uuid
+  actorId    String          @db.Uuid
+  action     AdminAction
+  targetType AdminTargetType
+  targetId   String          @db.Uuid
+  requestId  String?         @db.Uuid
+  reasonCode String?         @db.VarChar(64)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  actor      User            @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId, createdAt])
+}
+
+model TargetActivation {
+  sequence BigInt @id @default(autoincrement())
+  userId String @db.Uuid
+  targetId String? @db.Uuid
+  activatedAt DateTime @db.Timestamptz(3)
+  localDate DateTime @db.Date
+  timezone String @db.VarChar(100)
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  target CalorieTargetEstimate? @relation(fields:[targetId,userId],references:[id,userId],onDelete:NoAction)
+  @@index([userId,localDate,sequence])
+}
+
+enum PreferenceRating {
+  LIKE
+  NEUTRAL
+  DISLIKE
+}
+
+model PreferenceConsent {
+  userId String @id @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  personal Boolean @default(false)
+  research Boolean @default(false)
+  personalChangedAt DateTime? @db.Timestamptz(3)
+  researchChangedAt DateTime? @db.Timestamptz(3)
+  version Int @default(1)
+  revision Int @default(0)
+  feedback FoodPreference[]
+}
+
+model FoodPreference {
+  userId String @db.Uuid
+  menuItemId String @db.Uuid
+  owner PreferenceConsent @relation(fields:[userId],references:[userId],onDelete:Cascade)
+  item MenuItem @relation(fields:[menuItemId],references:[id],onDelete:Restrict)
+  rating PreferenceRating
+  personal Boolean
+  research Boolean
+  consentRevision Int
+  schemaVersion Int @default(1)
+  recordedAt DateTime @db.Timestamptz(3)
+  @@id([userId,menuItemId])
+  @@index([userId,recordedAt])
+}

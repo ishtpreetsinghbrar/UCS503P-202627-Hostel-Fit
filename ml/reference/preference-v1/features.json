@@ -1,0 +1,7 @@
+[
+  {"period":"BREAKFAST","previous":null,"vector":[1,0,0,0,0,1]},
+  {"period":"LUNCH","previous":"NEUTRAL","vector":[0,1,0,0,0,0]},
+  {"period":"DINNER","previous":"DISLIKE","vector":[0,0,1,0,-1,0]},
+  {"period":"SNACK","previous":"LIKE","vector":[0,0,0,1,1,0]}
+]
+

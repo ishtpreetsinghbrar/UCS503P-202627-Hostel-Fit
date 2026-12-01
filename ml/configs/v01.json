@@ -1,0 +1,12 @@
+{
+  "seed": 41,
+  "random_baseline_seed": 73,
+  "epochs": 60,
+  "learning_rate": 0.45,
+  "l2": 0.015,
+  "students": 60,
+  "days": 40,
+  "food_count": 10,
+  "train_end": 24,
+  "test_start": 32
+}

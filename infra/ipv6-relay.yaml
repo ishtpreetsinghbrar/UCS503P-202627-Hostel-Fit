@@ -1,0 +1,21 @@
+# Optional Windows workaround for an existing container whose IPv4 publish
+# conflicts with another local PostgreSQL installation. No database mounts.
+name: hostelfit-loopback
+services:
+  relay:
+    image: postgres:17.11-alpine
+    restart: unless-stopped
+    entrypoint: ['nc', '-lk', '-p', '15432', '-e', 'nc', 'postgres', '5432']
+    user: postgres
+    read_only: true
+    tmpfs:
+      - /var/lib/postgresql/data
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    ports:
+      - '[::1]:5432:15432'
+    networks: [database]
+networks:
+  database:
+    external: true
+    name: hostelfit_default

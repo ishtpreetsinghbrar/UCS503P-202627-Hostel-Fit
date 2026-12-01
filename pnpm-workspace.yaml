@@ -1,7 +1,26 @@
 packages:
-  - frontend
-  - backend
+  - apps/*
+  - packages/*
 allowBuilds:
-  '@parcel/watcher': set this to true or false
-  esbuild: set this to true or false
-  unrs-resolver: set this to true or false
+  argon2: true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
+engineStrict: true
+saveExact: true
+verifyDepsBeforeRun: error
+# Scoped security fixes; see docs/security/DEPENDENCIES.md before removing.
+overrides:
+  esbuild: 0.28.2
+  '@prisma/config>deepmerge-ts': 8.0.2
+  '@prisma/config>effect': 3.22.1
+  'prisma>mysql2': 3.24.3
+  'fast-uri@3': 3.1.9
+  'fast-uri@4': 4.2.3
+  'ip-address@10': 10.7.4
+  'brace-expansion@5': 5.0.12
+  'source-map-js@1': 1.2.2
+  'vite@7': 7.3.7
+  'zod@4': 4.6.6

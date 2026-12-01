@@ -1,0 +1,30 @@
+{
+  "name": "@hostelfit/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --outdir=dist --external:argon2 --external:@prisma/* --external:pg",
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "auth:provision-admin": "tsx --env-file-if-exists=../../.env scripts/provision-admin.ts"
+  },
+  "dependencies": {
+    "@hostelfit/contracts": "workspace:*",
+    "@fastify/cors": "11.3.0",
+    "@fastify/helmet": "13.1.1",
+    "@fastify/rate-limit": "11.2.0",
+    "fastify": "5.12.6",
+    "zod": "4.6.6",
+    "@fastify/cookie": "11.1.2",
+    "@hostelfit/db": "workspace:*",
+    "@hostelfit/domain": "workspace:*",
+    "argon2": "0.45.1",
+    "@prisma/client": "7.10.0",
+    "@prisma/adapter-pg": "7.10.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

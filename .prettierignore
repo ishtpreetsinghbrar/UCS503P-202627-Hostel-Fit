@@ -1,0 +1,15 @@
+node_modules
+pnpm-lock.yaml
+**/dist
+**/.next
+**/coverage
+**/src/generated
+**/next-env.d.ts
+playwright-report
+test-results
+
+# Local experiment environments and byte-pinned model exports
+ml/.venv/
+ml/runs/
+ml/reference/
+.cache/
