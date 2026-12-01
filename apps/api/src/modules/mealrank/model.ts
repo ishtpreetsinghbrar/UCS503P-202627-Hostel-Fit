@@ -7,7 +7,9 @@ import { z } from 'zod';
 const approvedHash =
   'bcff3e5c0dcaa9eb43eb3e01df8ed76001dc892d6eaac948725b12de87a980d8';
 const artifactUrl = new URL(
-  '../../ml/reference/v0.1/model.json',
+  process.env.HOSTELFIT_CLOUD_LAB === '1'
+    ? 'dist/mealrank-reference/v0.1/model.json'
+    : '../../ml/reference/v0.1/model.json',
   pathToFileURL(findPackageJSON(import.meta.url)!),
 );
 const maxBytes = 65536;

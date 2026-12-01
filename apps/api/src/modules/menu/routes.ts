@@ -123,13 +123,20 @@ export async function registerMenus(
   await app.register(
     async (routes) => {
       guards(routes, 'ADMIN');
-      if (
+      const cloudLab =
+        env.NODE_ENV === 'production' && env.HOSTELFIT_CLOUD_LAB === '1';
+
+      const localLab =
         env.NODE_ENV === 'development' &&
         env.HOSTELFIT_MEALRANK_DEMO === '1' &&
-        ['localhost', '127.0.0.1', '::1'].includes(env.API_HOST)
-      ) {
+        ['localhost', '127.0.0.1', '::1'].includes(env.API_HOST);
+
+      if (localLab || cloudLab) {
         const localOnly = async (r: FastifyRequest) => {
-          if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(r.ip))
+          if (
+            !cloudLab &&
+            !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(r.ip)
+          )
             throw new AuthError('FORBIDDEN');
         };
         routes.get('/ai-lab/research', { preHandler: localOnly }, async (r) => {

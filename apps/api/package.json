@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:vercel": "pnpm --filter @hostelfit/db generate && pnpm exec esbuild src/vercel-handler.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --external:argon2 --external:@prisma/* --external:pg --outfile=dist/vercel-handler.js",
+    "build:vercel": "pnpm --filter @hostelfit/db generate && pnpm exec esbuild src/vercel-handler.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --external:argon2 --external:@prisma/* --external:pg --outfile=dist/vercel-handler.js && node scripts/copy-lab-artifacts.mjs",
     "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
     "build": "esbuild src/server.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --outdir=dist --external:argon2 --external:@prisma/* --external:pg",
     "start": "node --env-file-if-exists=../../.env dist/server.js",

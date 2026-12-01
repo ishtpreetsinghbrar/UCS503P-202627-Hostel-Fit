@@ -3,6 +3,11 @@
   "framework": null,
   "buildCommand": "pnpm run build:vercel",
   "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "dist/mealrank-reference/**"
+    }
+  },
   "routes": [
     {
       "src": "^/api/v1/.*$",

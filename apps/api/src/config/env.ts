@@ -15,6 +15,7 @@ const serverEnvSchema = z
       .enum(['development', 'test', 'production'])
       .default('development'),
     HOSTELFIT_MEALRANK_DEMO: z.enum(['0', '1']).optional(),
+    HOSTELFIT_CLOUD_LAB: z.enum(['0', '1']).optional(),
     API_HOST: z.string().min(1).default('127.0.0.1'),
     API_PORT: z.coerce.number().int().min(1).max(65535).default(3001),
     CSRF_SECRET: z

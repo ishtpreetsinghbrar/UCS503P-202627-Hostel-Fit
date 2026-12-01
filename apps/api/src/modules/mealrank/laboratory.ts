@@ -12,7 +12,9 @@ import {
 } from './experimental.js';
 
 const root = new URL(
-  '../../ml/reference/experimental-v02/',
+  process.env.HOSTELFIT_CLOUD_LAB === '1'
+    ? 'dist/mealrank-reference/experimental-v02/'
+    : '../../ml/reference/experimental-v02/',
   pathToFileURL(findPackageJSON(import.meta.url)!),
 );
 const reportDigest =
