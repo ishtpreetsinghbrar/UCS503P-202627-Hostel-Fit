@@ -84,7 +84,16 @@ export function simulate(
       x:
         i.history === null
           ? []
-          : experimentalFeatures(input.period, i.history, 30),
+          : experimentalFeatures(
+              input.period,
+              i.history.map(({ day, rating }) => {
+                if (rating !== -1 && rating !== 0 && rating !== 1) {
+                  throw new Error('Invalid history rating');
+                }
+                return { day, rating };
+              }),
+              30,
+            ),
     }));
   const original = items.map((i) => i.id);
   const history = items.map((i) => i.x[4] ?? 0);
