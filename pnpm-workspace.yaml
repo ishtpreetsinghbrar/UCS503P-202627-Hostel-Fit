@@ -13,6 +13,8 @@ saveExact: true
 verifyDepsBeforeRun: error
 # Scoped security fixes; see docs/security/DEPENDENCIES.md before removing.
 overrides:
+  'cross-spawn@7': 7.1.0
+  'terser@5': 5.51.3
   esbuild: 0.28.2
   '@prisma/config>deepmerge-ts': 8.0.2
   '@prisma/config>effect': 3.22.1

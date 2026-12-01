@@ -1,4 +1,7 @@
 export function readPublicConfig(apiUrl: string | undefined) {
+  if (apiUrl === 'same-origin') {
+    return { apiOrigin: '' } as const;
+  }
   // The local shell works without a configured API. No request or credential is created.
   const apiOrigin = apiUrl ?? 'http://localhost:3001';
   let parsed: URL;

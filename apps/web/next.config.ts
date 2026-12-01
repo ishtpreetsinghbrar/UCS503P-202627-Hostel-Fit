@@ -4,6 +4,27 @@ import { readPublicConfig } from './src/config/public-env';
 readPublicConfig(process.env.NEXT_PUBLIC_API_URL);
 
 const config: NextConfig = {
+  async rewrites() {
+    const upstream = process.env.HOSTELFIT_API_UPSTREAM;
+    if (!upstream) {
+      if (process.env.NEXT_PUBLIC_API_URL === 'same-origin') {
+        throw new Error('Missing HOSTELFIT_API_UPSTREAM');
+      }
+      return [];
+    }
+
+    const target = new URL(upstream);
+    if (target.protocol !== 'https:' || target.origin !== upstream) {
+      throw new Error('Invalid HOSTELFIT_API_UPSTREAM');
+    }
+
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${target.origin}/api/v1/:path*`,
+      },
+    ];
+  },
   images: {
     localPatterns: [{ pathname: '**', search: '' }],
     remotePatterns: [],
