@@ -1,0 +1,301 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT" pages="2">
+  <diagram name="Activity Diagram" id="ActivityDiagram">
+    <mxGraphModel dx="1620" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;align=center;" value="Activity Diagram — HostelFit: Mess Calorie &amp;amp; Workout Tracker" vertex="1">
+          <mxGeometry height="50" width="1760" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;html=1;whiteSpace=wrap;horizontal=0;startSize=34;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;fontStyle=1;fontSize=14;" value="Student" vertex="1">
+          <mxGeometry height="930" width="560" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Select Meals from Menu" vertex="1">
+          <mxGeometry height="60" width="200" x="130" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Register / Login" vertex="1">
+          <mxGeometry height="60" width="180" x="140" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Complete / Update Profile" vertex="1">
+          <mxGeometry height="60" width="200" x="270" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Select Fitness Goal" vertex="1">
+          <mxGeometry height="60" width="180" x="90" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Select Hostel / Mess" vertex="1">
+          <mxGeometry height="60" width="180" x="140" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Record Weight" vertex="1">
+          <mxGeometry height="60" width="180" x="310" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="View Dashboard / Progress" vertex="1">
+          <mxGeometry height="60" width="200" x="120" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="e" parent="lane1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=3;fontSize=14;align=center;verticalAlign=middle;" value="End" vertex="1">
+          <mxGeometry height="40" width="60" x="50" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="lane1" source="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="e">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" parent="lane1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Log Workout / Activity" vertex="1">
+          <mxGeometry height="60" width="200" x="50" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="lane1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontSize=14;align=center;verticalAlign=middle;" value="Start" vertex="1">
+          <mxGeometry height="40" width="60" x="50" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="lane1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;html=1;whiteSpace=wrap;horizontal=0;startSize=34;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;fontStyle=1;fontSize=14;" value="HostelFit System" vertex="1">
+          <mxGeometry height="930" width="900" x="600" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Validate User &amp;amp; Profile Data" vertex="1">
+          <mxGeometry height="60" width="220" x="550" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Store User / Profile Data" vertex="1">
+          <mxGeometry height="60" width="220" x="95" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Load Hostel / Mess Menu" vertex="1">
+          <mxGeometry height="60" width="220" x="510" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Calculate Daily Calorie Balance" vertex="1">
+          <mxGeometry height="60" width="220" x="680" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="p9" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Display Personalized Target &amp;amp; Progress" vertex="1">
+          <mxGeometry height="60" width="250" x="65" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="p8" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Generate Weekly / Historical Statistics" vertex="1">
+          <mxGeometry height="60" width="250" x="420" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="lane2" source="p8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Store Logs &amp;amp; Progress Data" vertex="1">
+          <mxGeometry height="60" width="220" x="135" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="lane2" source="p6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="lane2" source="p7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="820" />
+              <mxPoint x="480" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Calculate Calorie Expenditure" vertex="1">
+          <mxGeometry height="60" width="220" x="680" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="lane2" source="p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Calculate Calorie Intake" vertex="1">
+          <mxGeometry height="60" width="220" x="190" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;html=1;whiteSpace=wrap;horizontal=0;startSize=34;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;fontStyle=1;fontSize=14;" value="Admin" vertex="1">
+          <mxGeometry height="930" width="360" x="1500" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="adm1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Admin Login" vertex="1">
+          <mxGeometry height="55" width="220" x="1555" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="adm2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Add / Update Mess Menu" vertex="1">
+          <mxGeometry height="55" width="220" x="1555" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="adm3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;" value="Save Menu Changes" vertex="1">
+          <mxGeometry height="55" width="220" x="1555" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="315" />
+              <mxPoint x="340" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="660" />
+              <mxPoint x="690" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="512.6" y="660" />
+              <mxPoint x="512.6" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="p9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="a8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="adm1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="adm1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="adm2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="adm2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="adm3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="adm3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=14;" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab1" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="User credentials / profile" vertex="1">
+          <mxGeometry height="30" width="150" x="560" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="Menu data" vertex="1">
+          <mxGeometry height="30" width="90" x="865" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="Meal data" vertex="1">
+          <mxGeometry height="30" width="90" x="1190" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="lab4" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="Workout data" vertex="1">
+          <mxGeometry height="30" width="110" x="885" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="lab5" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="Balance" vertex="1">
+          <mxGeometry height="30" width="90" x="1180" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lab6" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#ffffff;strokeColor=none;" value="Updated menu" vertex="1">
+          <mxGeometry height="30" width="100" x="1430" y="450" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER Diagram" id="ERDiagram">
+    <mxGraphModel dx="1782" dy="1058" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=15;fontStyle=1;align=center;" value="ER Diagram — HostelFit: Mess Calorie &amp;amp; Workout Tracker" vertex="1">
+          <mxGeometry height="50" width="1760" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;USER&lt;/b&gt;&lt;br&gt;PK user_id&lt;br&gt;name&lt;br&gt;email&lt;br&gt;password_hash&lt;br&gt;role&lt;br&gt;created_at" vertex="1">
+          <mxGeometry height="170" width="290" x="70" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;PROFILE&lt;/b&gt;&lt;br&gt;PK profile_id&lt;br&gt;FK user_id&lt;br&gt;age&lt;br&gt;gender&lt;br&gt;height&lt;br&gt;current_weight&lt;br&gt;activity_level" vertex="1">
+          <mxGeometry height="170" width="300" x="430" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="g" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;FITNESS_GOAL&lt;/b&gt;&lt;br&gt;PK goal_id&lt;br&gt;FK user_id&lt;br&gt;goal_type&lt;br&gt;target_weight&lt;br&gt;daily_calorie_target" vertex="1">
+          <mxGeometry height="170" width="300" x="820" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;HOSTEL&lt;/b&gt;&lt;br&gt;PK hostel_id&lt;br&gt;hostel_name" vertex="1">
+          <mxGeometry height="140" width="260" x="1240" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;MESS&lt;/b&gt;&lt;br&gt;PK mess_id&lt;br&gt;FK hostel_id&lt;br&gt;mess_name" vertex="1">
+          <mxGeometry height="140" width="260" x="1230" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="mn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;MENU&lt;/b&gt;&lt;br&gt;PK menu_id&lt;br&gt;FK mess_id&lt;br&gt;menu_date&lt;br&gt;meal_type" vertex="1">
+          <mxGeometry height="150" width="260" x="1240" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="mi" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;MENU_ITEM&lt;/b&gt;&lt;br&gt;PK menu_item_id&lt;br&gt;FK menu_id&lt;br&gt;item_name&lt;br&gt;calories_per_serving&lt;br&gt;serving_size" vertex="1">
+          <mxGeometry height="170" width="300" x="1220" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;MEAL_LOG&lt;/b&gt;&lt;br&gt;PK meal_log_id&lt;br&gt;FK user_id&lt;br&gt;log_date&lt;br&gt;meal_type&lt;br&gt;total_calories" vertex="1">
+          <mxGeometry height="170" width="310" x="60" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="li" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;MEAL_LOG_ITEM&lt;/b&gt;&lt;br&gt;PK log_item_id&lt;br&gt;FK meal_log_id&lt;br&gt;FK menu_item_id&lt;br&gt;quantity&lt;br&gt;calories" vertex="1">
+          <mxGeometry height="170" width="310" x="60" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="w" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;WORKOUT_LOG&lt;/b&gt;&lt;br&gt;PK workout_id&lt;br&gt;FK user_id&lt;br&gt;activity&lt;br&gt;duration_minutes&lt;br&gt;calories_burned&lt;br&gt;workout_date" vertex="1">
+          <mxGeometry height="180" width="320" x="55" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="wt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;" value="&lt;b&gt;WEIGHT_RECORD&lt;/b&gt;&lt;br&gt;PK weight_id&lt;br&gt;FK user_id&lt;br&gt;weight&lt;br&gt;record_date" vertex="1">
+          <mxGeometry height="160" width="320" x="610" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="p" value="1 : 1 — PK/FK user_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="g" value="1 : N — goal history / current goal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="h" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="m" value="1 : N — hostel contains messes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="mn" value="1 : N — mess has dated menus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="590" />
+              <mxPoint x="1450" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="mn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="mi" value="1 : N — menu contains items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="log" value="1 : N — user logs meals">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" edge="1" parent="1" source="log" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="li" value="1 : N — meal has selected items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" edge="1" parent="1" source="mi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="li" value="1 : N — item appears in logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="w" value="&lt;font&gt;1 : N — user logs workouts&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="wt" value="1 : N — user records weight">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="370" />
+              <mxPoint x="540" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r11" edge="1" parent="1" source="u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="m" value="N : 1 — selected mess">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r12" edge="1" parent="1" source="m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.5;fontSize=15;" target="log" value="1 : N — menu context">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=15;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;Notation&lt;/b&gt;&lt;br&gt;PK = Primary Key&lt;br&gt;FK = Foreign Key&lt;br&gt;1:N = One-to-Many relationship" vertex="1">
+          <mxGeometry height="160" width="300" x="1560" y="880" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
