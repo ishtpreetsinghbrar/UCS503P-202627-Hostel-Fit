@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "pnpm --filter @hostelfit/db generate && pnpm exec esbuild src/vercel-handler.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --external:argon2 --external:@prisma/* --external:pg --outfile=dist/vercel-handler.js",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/index"
+    }
+  ]
+}
