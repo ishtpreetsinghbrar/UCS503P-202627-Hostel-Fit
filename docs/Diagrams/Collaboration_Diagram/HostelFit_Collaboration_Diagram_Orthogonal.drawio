@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="hostelfit-orthogonal" name="Collaboration Diagram">
+    <mxGraphModel dx="1896" dy="1126" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;align=center;" value="&lt;b&gt;HostelFit - UML Communication (Collaboration) Diagram&lt;/b&gt;" vertex="1">
+          <mxGeometry height="72" width="1320" x="420" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=0;fillColor=none;strokeColor=#111111;dashed=1;strokeWidth=1.7;" value="" vertex="1">
+          <mxGeometry height="760" width="2095" x="60" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="boundarytitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;" value="HostelFit - Browser-Based Frontend MVP" vertex="1">
+          <mxGeometry height="26" width="750" x="690" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="student" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="Hostel Student" vertex="1">
+          <mxGeometry height="100" width="50" x="85" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="Hostel Admin" vertex="1">
+          <mxGeometry height="100" width="50" x="85" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;object&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:HostelFitWebUI&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Browser interface / app views&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="240" x="370" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:AuthProfileHandler&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Register, login, profile and goals&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="270" x="1010" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:MessMenuHandler&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Display menu / add menu item&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="270" x="1010" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="calorie" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:CalorieTracker&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Meal logs, workout logs, daily totals&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="270" x="1010" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="progress" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:ProgressTracker&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Weight history and progress view&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="270" x="1010" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" style="shape=datastore;rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=14;align=center;verticalAlign=middle;" value="&amp;lt;&amp;lt;data store&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;u&gt;:BrowserLocalStorage&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;key: hostelfit-mvp&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="310" x="1800" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="student" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.2727272727272727;entryPerimeter=0;" target="ui" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="405" />
+              <mxPoint x="315" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label0" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="1: register / login -&amp;gt;&lt;br/&gt;2: open mess menu -&amp;gt;&lt;br/&gt;3: submit meal details -&amp;gt;&lt;br/&gt;4: submit workout -&amp;gt;&lt;br/&gt;5: view daily balance -&amp;gt;&lt;br/&gt;6: save / view weight -&amp;gt;&lt;br/&gt;8: update profile / fitness goal -&amp;gt;" vertex="1">
+          <mxGeometry height="122" width="200" x="145" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.7272727272727273;entryPerimeter=0;" target="ui" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="765" />
+              <mxPoint x="315" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label1" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="7: open Admin menu -&amp;gt;&lt;br/&gt;7.1: submit new item -&amp;gt;" vertex="1">
+          <mxGeometry height="56" width="155" x="145" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="ui" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.13636363636363635;exitPerimeter=0;entryX=0.0;entryY=0.49523809523809526;entryPerimeter=0;" target="auth" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="465" />
+              <mxPoint x="650" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label2" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="1.1: validate credentials / duplicate email -&amp;gt;&lt;br/&gt;1.3: return authentication result &amp;lt;-&lt;br/&gt;8.1: update profile / fitness goal -&amp;gt;" vertex="1">
+          <mxGeometry height="64" width="280" x="715" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="ui" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.36363636363636365;exitPerimeter=0;entryX=0.0;entryY=0.49523809523809526;entryPerimeter=0;" target="menu" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="685" y="490" />
+              <mxPoint x="685" y="422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label3" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="2.1: request meal-slot items -&amp;gt;&lt;br/&gt;2.3: display menu + estimated kcal &amp;lt;-&lt;br/&gt;7.2: validate and add menu item -&amp;gt;&lt;br/&gt;7.4: refresh menu list &amp;lt;-" vertex="1">
+          <mxGeometry height="78" width="280" x="715" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="ui" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.6363636363636364;exitPerimeter=0;entryX=0.0;entryY=0.49523809523809526;entryPerimeter=0;" target="calorie" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="685" y="520" />
+              <mxPoint x="685" y="602" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label4" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="3.1: create meal log -&amp;gt;&lt;br/&gt;3.3: update intake total &amp;lt;-&lt;br/&gt;4.1: create workout log -&amp;gt;&lt;br/&gt;4.3: update expenditure &amp;lt;-&lt;br/&gt;5.1: compute daily balance -&amp;gt;&lt;br/&gt;5.3: return totals / balance &amp;lt;-" vertex="1">
+          <mxGeometry height="106" width="200" x="777" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="ui" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.8636363636363636;exitPerimeter=0;entryX=0.0;entryY=0.49523809523809526;entryPerimeter=0;" target="progress" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="545" />
+              <mxPoint x="650" y="782" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label5" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="6.1: request / save weight -&amp;gt;&lt;br/&gt;6.3: latest weight + history &amp;lt;-" vertex="1">
+          <mxGeometry height="46" width="280" x="715" y="724" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="auth" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.49523809523809526;exitPerimeter=0;entryX=0.0;entryY=0.13636363636363635;entryPerimeter=0;" target="storage" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1735" y="242" />
+              <mxPoint x="1735" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label6" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="1.2: lookup account / persist user &amp;lt;-&amp;gt;&lt;br/&gt;8.2: save profile and goal data &amp;lt;-&amp;gt;" vertex="1">
+          <mxGeometry height="46" width="415" x="1300" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="menu" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.49523809523809526;exitPerimeter=0;entryX=0.0;entryY=0.36363636363636365;entryPerimeter=0;" target="storage" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1695" y="422" />
+              <mxPoint x="1695" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label7" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="2.2: retrieve stored menu &amp;lt;-&amp;gt;&lt;br/&gt;7.3: save updated menu -&amp;gt;" vertex="1">
+          <mxGeometry height="46" width="380" x="1300" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="calorie" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.49523809523809526;exitPerimeter=0;entryX=0.0;entryY=0.6363636363636364;entryPerimeter=0;" target="storage" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1695" y="602" />
+              <mxPoint x="1695" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label8" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="3.2: save meal record -&amp;gt;&lt;br/&gt;4.2: save workout record -&amp;gt;&lt;br/&gt;5.2: read today&amp;#x27;s meal / workout totals &amp;lt;-&amp;gt;" vertex="1">
+          <mxGeometry height="62" width="380" x="1300" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="progress" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#333333;strokeWidth=1.65;startArrow=none;endArrow=none;exitX=1.0;exitY=0.49523809523809526;exitPerimeter=0;entryX=0.0;entryY=0.8636363636363636;entryPerimeter=0;" target="storage" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1735" y="782" />
+              <mxPoint x="1735" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label9" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dbe3;strokeWidth=0.6;align=left;verticalAlign=top;spacing=6;fontSize=10.5;" value="6.2: read / write weight history records &amp;lt;-&amp;gt;" vertex="1">
+          <mxGeometry height="46" width="415" x="1300" y="724" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.2;align=left;verticalAlign=top;spacing=12;fontSize=11.5;" value="&lt;b&gt;Implementation notes&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;1. Auth, menu, calorie and progress responsibilities are logical functions in app.js; they are not separate deployed services or classes.&lt;br/&gt;&lt;br/&gt;2. Data is stored in browser localStorage under the hostelfit-mvp key (users, profiles, menu, meals, workouts and weights).&lt;br/&gt;&lt;br/&gt;3. Workout calories are entered as user-provided estimates. Daily balance is calculated as intake - logged workout expenditure.&lt;br/&gt;&lt;br/&gt;4. Admin menu editing is a prototype feature; production server-side role authorization is not implemented." vertex="1">
+          <mxGeometry height="160" width="1455" x="240" y="907" as="geometry" />
+        </mxCell>
+        <mxCell id="key" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;align=left;spacing=12;fontSize=11;" value="&lt;b&gt;Key&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Application responsibility / object (blue)&lt;br/&gt;&lt;br/&gt;Browser data store (grey)&lt;br/&gt;&lt;br/&gt;Solid line = communication link&lt;br/&gt;1.1, 1.2... = message order" vertex="1">
+          <mxGeometry height="160" width="435" x="1720" y="907" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontStyle=0;" value="Communication links show object collaboration; numbered messages indicate the execution order." vertex="1">
+          <mxGeometry height="22" width="1600" x="245" y="1071" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
